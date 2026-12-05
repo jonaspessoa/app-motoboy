@@ -1,0 +1,4 @@
+fix: corrigir altura do mapa no dashboard para não ficar em branco
+
+- Adicionar min-h-[300px] ao container do mapa no DashboardPage
+- Garantir que o MapContainer tenha altura para renderizar os tiles do Leaflet

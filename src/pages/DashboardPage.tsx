@@ -69,7 +69,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="flex-1 relative">
+      <div className="flex-1 relative min-h-[300px]">
         <DemandMap
           regions={regions}
           userLocation={coords ?? null}
