@@ -71,7 +71,7 @@ export default function RoutesScreen() {
               actionLabel="Permitir localização" onAction={() => router.push('/permissao-localizacao')} />
           ) : (
             <>
-              <RealMap height={300} userLocation={loc.location} route={selectedRoute?.coordinates}
+              <RealMap height={264} userLocation={loc.location} route={selectedRoute?.coordinates}
                 points={top.map((l) => ({ id: l.id, title: l.nome, latitude: l.latitude, longitude: l.longitude, level: l.demandLevel }))}
                 onSelectPoint={(p) => setSelectedId(p.id)} />
               <SectionTitle>DESTINO PRIORITÁRIO</SectionTitle>

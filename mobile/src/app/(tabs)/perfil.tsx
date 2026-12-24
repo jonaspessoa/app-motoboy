@@ -38,7 +38,7 @@ export default function ProfileScreen() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
-        <Text style={{ fontFamily: fonts.display, fontSize: 28, color: colors.cloud, paddingTop: spacing.md }}>Perfil e preferências</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 30, letterSpacing: -0.3, color: colors.cloud, paddingTop: spacing.md }}>Perfil e preferências</Text>
         <Card>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
             <View style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: colors.greenTint, alignItems: 'center', justifyContent: 'center' }}>

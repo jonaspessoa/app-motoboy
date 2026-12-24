@@ -4,7 +4,7 @@ Implementação React Native + Expo + TypeScript das 25 telas do Figma
 (tema escuro e claro), com mapa real, localização real e rotas reais.
 
 > **Demanda simulada.** Potencial, pedidos/hora e estabelecimentos são
-> demonstrativos e rotulados na interface. Mapa (OpenStreetMap/CartoDB),
+> demonstrativos e rotulados na interface. Mapa (tiles padrão do OpenStreetMap, sem API key),
 > localização do aparelho, rotas (OSRM) e busca de endereços (Nominatim)
 > são reais. Conta e alertas são demonstrativos locais, sem backend.
 

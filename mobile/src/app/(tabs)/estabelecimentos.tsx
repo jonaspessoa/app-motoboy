@@ -33,7 +33,7 @@ export default function EstablishmentsScreen() {
     <Screen>
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         <View style={{ paddingTop: spacing.md, gap: spacing.md }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 28, color: colors.cloud }}>Estabelecimentos</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 30, letterSpacing: -0.3, color: colors.cloud }}>Estabelecimentos</Text>
           <View style={{ flexDirection: 'row', backgroundColor: colors.raised, borderRadius: radius.pill, padding: 4 }}>
             {(['lista', 'mapa'] as const).map((m) => (
               <Pressable key={m} onPress={() => setMode(m)} accessibilityRole="button"
@@ -64,7 +64,7 @@ export default function EstablishmentsScreen() {
 
         {mode === 'mapa' ? (
           <>
-            <RealMap height={420} userLocation={loc.location}
+            <RealMap height={380} userLocation={loc.location}
               points={filtered.map((e) => ({ id: e.id, title: e.nome, latitude: e.latitude, longitude: e.longitude, level: e.demandLevel, description: `${e.pedidosPorHora} pedidos/h (estimado)` }))}
               onSelectPoint={(p) => router.push(`/estabelecimento/${p.id}`)} />
             <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.steel }}>Toque num marcador para abrir a loja. Cores = potencial estimado (simulado).</Text>
@@ -74,8 +74,8 @@ export default function EstablishmentsScreen() {
             actionLabel="Limpar filtros" onAction={() => { setQuery(''); setFilter('todas'); }} />
         ) : (
           <>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-              <SectionTitle>ORDENADOS POR POTENCIAL ESTIMADO</SectionTitle>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' }}>
+              <SectionTitle>POR POTENCIAL ESTIMADO</SectionTitle>
               <SimulatedBadge />
             </View>
             {visible.map((e) => (

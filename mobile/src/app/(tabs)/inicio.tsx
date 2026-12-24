@@ -25,51 +25,51 @@ export default function HomeScreen() {
   return (
     <Screen>
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}
+        contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.md }}
         refreshControl={<RefreshControl refreshing={loc.status === 'loading'} onRefresh={loc.refresh} tintColor={colors.radar} />}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: spacing.md }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 17, letterSpacing: 2.2, color: colors.radar }}>MOTO RADAR</Text>
-          <Ionicons name="locate-outline" size={24} color={colors.cloud} />
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: spacing.sm }}>
+          <Text style={{ fontFamily: fonts.display, fontSize: 15, letterSpacing: 2, color: colors.radar }}>MOTO RADAR</Text>
+          <Ionicons name="locate-outline" size={21} color={colors.cloud} />
         </View>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <View style={{ gap: 2 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md }}>
+          <View style={{ flex: 1, gap: 2 }}>
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 11, letterSpacing: 1.4, color: colors.steel }}>
               {DIAS[now.getDay()]} • {String(now.getHours()).padStart(2, '0')}:{String(now.getMinutes()).padStart(2, '0')}
             </Text>
-            <Text style={{ fontFamily: fonts.display, fontSize: 30, color: colors.cloud }}>
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontFamily: fonts.display, fontSize: 26, lineHeight: 32, letterSpacing: -0.3, color: colors.cloud }}>
               {saudacao}{firstName ? `, ${firstName}` : ', piloto'}.
             </Text>
-            <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.steel }}>Veja onde o movimento está concentrado.</Text>
+            <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: colors.steel }}>Veja onde o movimento está concentrado.</Text>
           </View>
           <Pressable onPress={() => router.push('/notificacoes')} accessibilityRole="button" accessibilityLabel="Notificações"
-            style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: colors.carbon, borderWidth: 1, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="notifications-outline" size={22} color={colors.cloud} />
+            style={{ width: 42, height: 42, borderRadius: 21, flexShrink: 0, backgroundColor: colors.carbon, borderWidth: 1, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="notifications-outline" size={20} color={colors.cloud} />
           </Pressable>
         </View>
 
         <Pressable onPress={() => router.push(`/regiao/${top.id}`)} accessibilityRole="button"
-          style={({ pressed }) => ({ borderRadius: radius.lg, backgroundColor: colors.greenTint, borderWidth: 1, borderColor: colors.radar, padding: spacing.lg, opacity: pressed ? 0.85 : 1 })}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-            <Ionicons name="trending-up" size={26} color={colors.radar} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ fontFamily: fonts.displaySemi, fontSize: 17, color: colors.cloud }}>
+          style={({ pressed }) => ({ borderRadius: radius.lg, backgroundColor: colors.greenTint, borderWidth: 1, borderColor: colors.radar, padding: 14, opacity: pressed ? 0.85 : 1 })}>
+          <View style={{ gap: 3 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <Ionicons name="trending-up" size={20} color={colors.radar} />
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ flex: 1, fontFamily: fonts.displaySemi, fontSize: 16, color: colors.cloud }}>
                 {top.nome}: potencial alto (estimado)
               </Text>
-              <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.steel }}>
-                {top.pedidosPorHora} pedidos/h estimados • pico {top.picoHorario}
-              </Text>
+              <Ionicons name="chevron-forward" size={18} color={colors.mint} />
             </View>
-            <Text style={{ fontFamily: fonts.bodySemi, fontSize: 14, color: colors.mint }}>Ver região →</Text>
+            <Text style={{ fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: colors.steel }}>
+              {top.pedidosPorHora} pedidos/h estimados • pico {top.picoHorario} • toque para ver a região
+            </Text>
           </View>
         </Pressable>
 
         <View style={{ gap: spacing.sm }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <SectionTitle>MAPA DE POTENCIAL • ESTIMADO</SectionTitle>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm }}>
+            <SectionTitle>MAPA DE POTENCIAL</SectionTitle>
             <SimulatedBadge />
           </View>
           <RealMap
-            height={300}
+            height={264}
             userLocation={loc.location}
             points={regions.map((r) => ({ id: r.id, title: r.nome, latitude: r.latitude, longitude: r.longitude, level: r.demandLevel, description: `${r.pedidosPorHora} pedidos/h (estimado)` }))}
             onSelectPoint={(p) => router.push(`/regiao/${p.id}`)}
@@ -90,16 +90,16 @@ export default function HomeScreen() {
         </View>
 
         <View style={{ flexDirection: 'row', gap: spacing.md }}>
-          <Card style={{ flex: 1, gap: 2 }}>
+          <Card style={{ flex: 1, gap: 2, padding: 14 }}>
             <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.steel }}>Regiões em alta</Text>
-            <Text style={{ fontFamily: fonts.display, fontSize: 34, color: colors.radar }}>
+            <Text style={{ fontFamily: fonts.display, fontSize: 28, lineHeight: 34, color: colors.radar }}>
               {String(regions.filter((r) => r.demandLevel === 'alta').length).padStart(2, '0')}
             </Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 12, color: colors.steel }}>dados demonstrativos</Text>
           </Card>
-          <Card style={{ flex: 1, gap: 2 }}>
+          <Card style={{ flex: 1, gap: 2, padding: 14 }}>
             <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.steel }}>Próximo pico</Text>
-            <Text style={{ fontFamily: fonts.display, fontSize: 30, color: colors.cloud }}>11h–14h</Text>
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: colors.cloud }}>11h–14h</Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 12, color: colors.steel }}>Paulista • Bela Vista</Text>
           </Card>
         </View>
@@ -120,13 +120,13 @@ export default function HomeScreen() {
         </View>
 
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={{ fontFamily: fonts.displaySemi, fontSize: 19, color: colors.cloud }}>Regiões por potencial</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ flex: 1, fontFamily: fonts.displaySemi, fontSize: 18, color: colors.cloud }}>Regiões por potencial</Text>
           <Chip label="Agora" active />
         </View>
         {regions.map((region) => (
           <Pressable key={region.id} onPress={() => router.push(`/regiao/${region.id}`)} accessibilityRole="button"
-            style={({ pressed }) => ({ borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.carbon, padding: spacing.lg, opacity: pressed ? 0.85 : 1 })}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+            style={({ pressed }) => ({ borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.carbon, padding: 14, opacity: pressed ? 0.85 : 1 })}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: spacing.md }}>
               <View style={{ flex: 1, gap: 6 }}>
                 <Text style={{ fontFamily: fonts.displaySemi, fontSize: 17, color: colors.cloud }}>{region.nome}</Text>
                 <DemandPill level={region.demandLevel} />

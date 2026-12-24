@@ -54,7 +54,7 @@ export default function RegionScreen() {
             <DemandPill level={region.demandLevel} />
             <SimulatedBadge label="Potencial estimado • simulado" />
           </View>
-          <RealMap height={280} userLocation={loc.location} initialCenter={region}
+          <RealMap height={252} userLocation={loc.location} initialCenter={region}
             route={route?.coordinates}
             points={[{ id: region.id, title: region.nome, latitude: region.latitude, longitude: region.longitude, level: region.demandLevel },
               ...lojas.map((l) => ({ id: l.id, title: l.nome, latitude: l.latitude, longitude: l.longitude, level: l.demandLevel }))]}

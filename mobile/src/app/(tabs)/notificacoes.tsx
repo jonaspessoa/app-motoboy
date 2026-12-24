@@ -23,9 +23,9 @@ export default function NotificationsScreen() {
     <Screen>
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         <View style={{ paddingTop: spacing.md, gap: 4 }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 28, color: colors.cloud }}>Notificações</Text>
-          <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.steel }}>Alertas úteis para escolher onde rodar.</Text>
-          <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', marginTop: 6 }}>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 30, letterSpacing: -0.3, color: colors.cloud }}>Notificações</Text>
+          <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.steel }}>Alertas úteis para escolher onde rodar.</Text>
+          <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', marginTop: 6, flexWrap: 'wrap' }}>
             <SimulatedBadge label="Alertas demonstrativos • sem push real" />
             {unread > 0 ? <Text style={{ fontFamily: fonts.bodySemi, fontSize: 12, color: colors.mint }}>{unread} não lidas</Text> : null}
           </View>

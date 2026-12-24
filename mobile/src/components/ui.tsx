@@ -29,8 +29,8 @@ export function ScreenHeader({ title, subtitle, back = true }: { title: string; 
           <Ionicons name="chevron-back" size={26} color={colors.cloud} />
         </Pressable>
       ) : null}
-      <Text style={{ fontFamily: fonts.display, fontSize: 28, color: colors.cloud, letterSpacing: -0.4 }}>{title}</Text>
-      {subtitle ? <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: colors.steel }}>{subtitle}</Text> : null}
+      <Text numberOfLines={2} style={{ fontFamily: fonts.display, fontSize: 25, lineHeight: 31, color: colors.cloud, letterSpacing: -0.4 }}>{title}</Text>
+      {subtitle ? <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.steel }}>{subtitle}</Text> : null}
     </View>
   );
 }
@@ -132,7 +132,7 @@ export function Card({ children, style }: { children: ReactNode; style?: ViewSty
 
 export function SectionTitle({ children }: { children: string }) {
   const { colors } = useTheme();
-  return <Text style={{ fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 1.2, color: colors.steel }}>{children}</Text>;
+  return <Text style={{ fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 1.1, color: colors.steel, flexShrink: 1 }}>{children}</Text>;
 }
 
 export function EmptyState({ icon, title, body, actionLabel, onAction }: {

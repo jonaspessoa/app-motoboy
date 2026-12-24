@@ -32,7 +32,8 @@ export const fonts = {
   bodySemi: 'Inter_600SemiBold', bodyBold: 'Inter_700Bold',
 } as const;
 
-export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
+/** xl = margem horizontal padrão das telas (20pt, conferida em 390pt). */
+export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 32 } as const;
 export const radius = { sm: 10, md: 14, lg: 20, xl: 28, pill: 999 } as const;
 
 export function demandColor(c: ThemeColors, level: DemandLevel): string {
