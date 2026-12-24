@@ -1,67 +1,53 @@
+import { Ionicons } from '@expo/vector-icons';
 import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
 import type { ElementRef, Ref } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, fonts } from '../../theme/tokens';
+import { useTheme } from '../../context/ThemeContext';
+import { fonts } from '../../theme/tokens';
 
 type TabButtonProps = Omit<TabTriggerSlotProps, 'ref'> & {
-  icon: string;
+  icon: keyof typeof Ionicons.glyphMap;
   ref?: Ref<ElementRef<typeof Pressable>>;
 };
 
-/** Botão da tab bar no espírito do componente Tab bar do Figma. */
 function TabButton({ icon, children, isFocused, ref, ...props }: TabButtonProps) {
+  const { colors } = useTheme();
   return (
-    <Pressable {...props} ref={ref} style={styles.tabButton}>
-      <View style={[styles.iconWrap, isFocused && styles.iconWrapActive]}>
-        <Text style={[styles.icon, { color: isFocused ? colors.radar : colors.steel }]}>
-          {icon}
-        </Text>
+    <Pressable {...props} ref={ref} style={{ flex: 1, alignItems: 'center', gap: 3 }}>
+      <View style={{ borderRadius: 999, paddingHorizontal: 18, paddingVertical: 3, backgroundColor: isFocused ? colors.greenTint : 'transparent' }}>
+        <Ionicons name={icon} size={22} color={isFocused ? colors.radar : colors.steel} />
       </View>
-      <Text style={[styles.label, { color: isFocused ? colors.cloud : colors.steel }]}>
-        {children}
-      </Text>
+      <Text style={{ fontFamily: fonts.bodySemi, fontSize: 12, color: isFocused ? colors.cloud : colors.steel }}>{children}</Text>
     </Pressable>
   );
 }
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   return (
     <Tabs style={{ flex: 1, backgroundColor: colors.night }}>
       <TabSlot />
-      <TabList
-        style={[
-          styles.tabList,
-          { paddingBottom: Math.max(insets.bottom, 10) },
-        ]}>
+      <TabList style={{
+        flexDirection: 'row', backgroundColor: colors.carbon,
+        borderTopWidth: 1, borderTopColor: colors.line,
+        paddingTop: 8, paddingHorizontal: 12,
+        paddingBottom: Math.max(insets.bottom, 10),
+      }}>
         <TabTrigger name="inicio" href="/inicio" asChild>
-          <TabButton icon="◎">Início</TabButton>
+          <TabButton icon="locate">Mapa</TabButton>
+        </TabTrigger>
+        <TabTrigger name="estabelecimentos" href="/estabelecimentos" asChild>
+          <TabButton icon="grid">Explorar</TabButton>
+        </TabTrigger>
+        <TabTrigger name="notificacoes" href="/notificacoes" asChild>
+          <TabButton icon="pulse">Atividade</TabButton>
         </TabTrigger>
         <TabTrigger name="perfil" href="/perfil" asChild>
-          <TabButton icon="◉">Perfil</TabButton>
+          <TabButton icon="person">Perfil</TabButton>
         </TabTrigger>
       </TabList>
     </Tabs>
   );
 }
-
-const styles = StyleSheet.create({
-  tabList: {
-    flexDirection: 'row',
-    backgroundColor: colors.carbon,
-    borderTopWidth: 1,
-    borderTopColor: colors.line,
-    paddingTop: 8,
-    paddingHorizontal: 24,
-  },
-  tabButton: { flex: 1, alignItems: 'center', gap: 3 },
-  iconWrap: {
-    borderRadius: 999,
-    paddingHorizontal: 18,
-    paddingVertical: 3,
-  },
-  iconWrapActive: { backgroundColor: colors.greenTint },
-  icon: { fontSize: 20, lineHeight: 24 },
-  label: { fontFamily: fonts.bodySemi, fontSize: 12 },
-});

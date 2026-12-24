@@ -21,3 +21,27 @@ export interface User {
   nome: string;
   email: string;
 }
+
+export interface Establishment {
+  id: string;
+  nome: string;
+  categoria: string;
+  regiaoId: string;
+  endereco: string;
+  latitude: number;
+  longitude: number;
+  demandLevel: DemandLevel;
+  pedidosPorHora: number;
+  avaliacao: number;
+  tempoPreparoMin: number;
+  pontosEntrega: { endereco: string; percentual: number }[];
+}
+
+export interface AppNotification {
+  id: string;
+  titulo: string;
+  corpo: string;
+  quando: string;
+  grupo: 'hoje' | 'ontem';
+  regiaoId?: string;
+}

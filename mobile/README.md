@@ -1,56 +1,57 @@
-# Moto Radar — protótipo mobile (Expo)
+# Moto Radar — app mobile (Expo)
 
-Primeiro protótipo nativo do App Motoboy em **React Native + Expo + TypeScript**,
-com Expo Router, seguindo o design system do Figma (tema escuro, Sora + Inter).
+Implementação React Native + Expo + TypeScript das 25 telas do Figma
+(tema escuro e claro), com mapa real, localização real e rotas reais.
 
-> ⚠️ **Dados simulados.** Demanda, pedidos/hora e localização são demonstrativos.
-> Não há integração com iFood, Keeta ou qualquer plataforma. Potencial estimado
-> não é contagem real de pedidos.
+> **Demanda simulada.** Potencial, pedidos/hora e estabelecimentos são
+> demonstrativos e rotulados na interface. Mapa (OpenStreetMap/CartoDB),
+> localização do aparelho, rotas (OSRM) e busca de endereços (Nominatim)
+> são reais. Conta e alertas são demonstrativos locais, sem backend.
 
 ## Como rodar (Expo Go)
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npx expo start
 ```
 
-Escaneie o QR code com o app **Expo Go** (Android/iOS) na mesma rede Wi-Fi.
-Alternativas: `npm run android`, `npm run ios` (macOS) ou `npm run web`.
-
+Escaneie o QR code com o **Expo Go** (Android/iOS), celular e PC na mesma
+rede Wi-Fi. Se a rede bloquear, use `npx expo start --tunnel`.
 Verificação de tipos: `npm run typecheck`.
 
-## O que tem neste protótipo
+## O que tem
 
-- **Boas-vindas** (Figma 01/05), **Login** (06) e **Cadastro** (07) demonstrativos
-- **Início** (10): saudação, banner da melhor região, mapa ilustrativo com
-  marcadores de demanda simulados, métricas e lista de regiões
-- **Região** (11): pedidos/hora, horário de pico, distância, gráfico ilustrativo
-- **Perfil** (18): usuário, preferências e sobre
-- Tab bar inferior no espírito do componente do Figma
-- Tokens do design system em `src/theme/tokens.ts`
+- **Entrada (01–09):** splash, onboarding 1–3, boas-vindas, login,
+  cadastro, recuperar senha, permissão de localização real.
+- **Principal (10–11):** início com mapa real e marcadores de regiões,
+  detalhe da região com rota real até lá.
+- **Estabelecimentos (12–14):** lista com busca/filtros, mapa real,
+  detalhe com rota real e pontos de entrega.
+- **Demanda e alertas (15–17):** rotas eficientes com distância/duração
+  reais (OSRM) e busca de endereço (Nominatim), movimento por horário,
+  notificações demonstrativas com leitura persistida.
+- **Perfil e suporte (18–20):** preferências persistidas, tema
+  claro/escuro/sistema persistido, central de ajuda, sobre e avaliação.
+- **Exceções (21–25):** GPS indisponível, sem internet, carregando,
+  erro de serviço, dados insuficientes (rota `estados?tipo=...`).
 
 ## Estrutura
 
 ```
 src/
-  app/            rotas (Expo Router): index, login, cadastro,
-                  (tabs)/inicio, (tabs)/perfil, regiao/[id]
-  components/     ui.tsx (botão, chip, pill, logo) e DemandMap.tsx
-  context/        AuthContext (login demonstrativo)
-  data/           mockRegions.ts (10 regiões simuladas de SP)
-  services/       demandService.ts (fonte mock) e location.ts (placeholder)
-  theme/          tokens.ts (cores, fontes, espaçamento, raio)
-  types.ts        Region, DemandLevel, User
+  app/            rotas (Expo Router): entrada, (tabs), regiao/[id],
+                  estabelecimento/[id], rotas, movimento, ajuda, sobre, estados
+  components/     ui.tsx (design system) e RealMap.tsx (mapa real OSM)
+  context/        AuthContext (demonstrativo) e ThemeContext (persistido)
+  data/           regiões, estabelecimentos e alertas demonstrativos
+  hooks/          useUserLocation (posição real, sem inventar)
+  services/       demandService (simulado), location, routing (OSRM/Nominatim), storage
+  theme/          tokens.ts (escuro + claro, mesmos nomes do Figma)
 ```
 
-## Próximos passos
+## Dependências de backend (pendentes)
 
-1. Onboarding (02–04), recuperar senha (08) e permissão de localização (09)
-   com `expo-location` de verdade.
-2. Mapa real (react-native-maps/MapLibre) no lugar do ilustrativo.
-3. Estabelecimentos lista/mapa/detalhe (12–14), rotas (15), movimento por
-   horário (16), notificações (17) e estados de exceção (21–25).
-4. Tema claro reusando os tokens; teste de contraste ao sol (task 143).
-5. API real de demanda substituindo `demandService` mock e autenticação no back.
-6. Subir para o repo Azure `App-Motoboy-Front` via branch + PR (aguardando
-   alinhamento develop × main com o time).
+Demanda real, cadastro/login real, envio de recuperação de senha,
+push de alertas e envio de avaliação dependem do App-Motoboy-Back.
+OSRM/Nominatim públicos não exigem API key; em produção, avaliar
+instância própria ou provedor comercial pelos termos de uso.

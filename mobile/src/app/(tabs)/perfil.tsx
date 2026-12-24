@@ -1,91 +1,99 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Card, Chip, PrimaryButton, SimulatedBadge } from '../../components/ui';
+import { useEffect, useState } from 'react';
+import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Card, Screen, SectionTitle, SimulatedBadge } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
-import { colors, fonts, spacing } from '../../theme/tokens';
+import { useTheme, type ThemeMode } from '../../context/ThemeContext';
+import { KEYS, readJSON, writeJSON } from '../../services/storage';
+import { fonts, radius, spacing } from '../../theme/tokens';
 
-/** Tela 18 Perfil e preferências do Figma (versão protótipo). */
+interface Prefs { alertas: boolean; resumo: boolean }
+
+/** Tela 18 Perfil e preferências do Figma, com tema e preferências persistidos. */
 export default function ProfileScreen() {
+  const { colors, mode, setMode } = useTheme();
   const { user, signOut } = useAuth();
-  const nome = user?.nome ?? 'Motoboy';
-  const email = user?.email ?? 'sem login';
+  const [prefs, setPrefs] = useState<Prefs>({ alertas: true, resumo: true });
+  useEffect(() => { readJSON<Prefs>(KEYS.prefs).then((p) => { if (p) setPrefs(p); }); }, []);
+  const updatePrefs = (next: Prefs) => { setPrefs(next); void writeJSON(KEYS.prefs, next); };
+  const nome = user?.nome ?? 'Piloto';
+  const themeOptions: { value: ThemeMode; label: string }[] = [
+    { value: 'system', label: 'Sistema' }, { value: 'light', label: 'Claro' }, { value: 'dark', label: 'Escuro' },
+  ];
 
-  function sair() {
-    signOut();
-    router.replace('/');
-  }
+  const row = (icon: keyof typeof Ionicons.glyphMap, title: string, subtitle: string, right: React.ReactNode, onPress?: () => void) => (
+    <Pressable onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: 13, opacity: pressed ? 0.8 : 1 })}>
+      <Ionicons name={icon} size={22} color={colors.radar} />
+      <View style={{ flex: 1, gap: 1 }}>
+        <Text style={{ fontFamily: fonts.bodySemi, fontSize: 15, color: colors.cloud }}>{title}</Text>
+        <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.steel }}>{subtitle}</Text>
+      </View>
+      {right}
+    </Pressable>
+  );
+  const chevron = <Ionicons name="chevron-forward" size={20} color={colors.steel} />;
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>Perfil</Text>
-
-        <Card style={styles.userCard}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{nome.charAt(0).toUpperCase()}</Text>
+    <Screen>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
+        <Text style={{ fontFamily: fonts.display, fontSize: 28, color: colors.cloud, paddingTop: spacing.md }}>Perfil e preferências</Text>
+        <Card>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+            <View style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: colors.greenTint, alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontFamily: fonts.display, fontSize: 24, color: colors.radar }}>{nome.charAt(0).toUpperCase()}</Text>
+            </View>
+            <View style={{ gap: 2, flex: 1 }}>
+              <Text style={{ fontFamily: fonts.displaySemi, fontSize: 18, color: colors.cloud }}>{nome}</Text>
+              <Text style={{ fontFamily: fonts.body, fontSize: 14, color: colors.steel }}>{user?.email ?? 'sem conta'}</Text>
+            </View>
           </View>
-          <View style={{ flex: 1, gap: 3 }}>
-            <Text style={styles.userName}>{nome}</Text>
-            <Text style={styles.userEmail}>{email}</Text>
-            <SimulatedBadge />
+          <View style={{ marginTop: spacing.md }}><SimulatedBadge label="Conta demonstrativa local" /></View>
+        </Card>
+
+        <SectionTitle>NOTIFICAÇÕES</SectionTitle>
+        <Card style={{ paddingVertical: 4 }}>
+          {row('notifications-outline', 'Alertas de oportunidades', 'Avisos de regiões em alta',
+            <Switch value={prefs.alertas} onValueChange={(v) => updatePrefs({ ...prefs, alertas: v })} trackColor={{ true: colors.radar, false: colors.line }} thumbColor={colors.cloud} />)}
+          <View style={{ height: 1, backgroundColor: colors.line }} />
+          {row('newspaper-outline', 'Resumo diário', 'Resumo de horários e regiões',
+            <Switch value={prefs.resumo} onValueChange={(v) => updatePrefs({ ...prefs, resumo: v })} trackColor={{ true: colors.radar, false: colors.line }} thumbColor={colors.cloud} />)}
+        </Card>
+
+        <SectionTitle>APARÊNCIA</SectionTitle>
+        <Card style={{ gap: spacing.md }}>
+          <View style={{ gap: 1 }}>
+            <Text style={{ fontFamily: fonts.bodySemi, fontSize: 15, color: colors.cloud }}>Tema do aplicativo</Text>
+            <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.steel }}>Segue a aparência e o horário do aparelho.</Text>
+          </View>
+          <View style={{ flexDirection: 'row', backgroundColor: colors.raised, borderRadius: radius.pill, padding: 4 }}>
+            {themeOptions.map((opt) => (
+              <Pressable key={opt.value} onPress={() => setMode(opt.value)} accessibilityRole="button"
+                style={{ flex: 1, borderRadius: radius.pill, paddingVertical: 9, alignItems: 'center', backgroundColor: mode === opt.value ? colors.radar : 'transparent' }}>
+                <Text style={{ fontFamily: fonts.bodySemi, fontSize: 14, color: mode === opt.value ? colors.onGreen : colors.steel }}>{opt.label}</Text>
+              </Pressable>
+            ))}
           </View>
         </Card>
 
-        <Text style={styles.sectionTitle}>Preferências</Text>
-        <Card style={{ gap: spacing.lg }}>
-          <Row label="Tema" value={<Chip label="Escuro" active />} />
-          <Row label="Alertas de demanda" value={<Chip label="Em breve" />} />
-          <Row label="Localização" value={<Chip label="Simulada" />} />
-          <Row label="Região favorita" value={<Text style={styles.rowValue}>Sé</Text>} />
+        <SectionTitle>SOBRE E SUPORTE</SectionTitle>
+        <Card style={{ paddingVertical: 4 }}>
+          {row('help-circle-outline', 'Central de ajuda', 'Assistente e perguntas frequentes', chevron, () => router.push('/ajuda'))}
+          <View style={{ height: 1, backgroundColor: colors.line }} />
+          {row('information-circle-outline', 'Sobre o Moto Radar', 'História, missão e avaliação', chevron, () => router.push('/sobre'))}
+          <View style={{ height: 1, backgroundColor: colors.line }} />
+          {row('star-outline', 'Avaliar o aplicativo', 'Conte como está sua experiência', chevron, () => router.push('/sobre'))}
         </Card>
 
-        <Text style={styles.sectionTitle}>Sobre</Text>
-        <Card style={{ gap: spacing.sm }}>
-          <Text style={styles.aboutTitle}>Moto Radar</Text>
-          <Text style={styles.aboutBody}>
-            Inteligência geográfica de demanda para motoboys. Este é um protótipo: os dados
-            exibidos são simulados e não vêm de plataformas de entrega.
-          </Text>
-          <Text style={styles.version}>Versão 0.1.0 · protótipo Expo</Text>
-        </Card>
-
-        <PrimaryButton label="Sair" variant="ghost" onPress={sair} />
+        <Pressable onPress={() => { signOut(); router.replace('/boas-vindas'); }} accessibilityRole="button"
+          style={({ pressed }) => ({ borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.carbon, padding: spacing.lg, opacity: pressed ? 0.85 : 1 })}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+            <Ionicons name="log-out-outline" size={22} color={colors.pulse} />
+            <Text style={{ fontFamily: fonts.bodySemi, fontSize: 15, color: colors.pulse }}>Sair da conta</Text>
+          </View>
+        </Pressable>
       </ScrollView>
-    </SafeAreaView>
+    </Screen>
   );
 }
-
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <View style={styles.row}>
-      <Text style={styles.rowLabel}>{label}</Text>
-      {value}
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.night },
-  content: { padding: spacing.xl, gap: spacing.lg, paddingBottom: spacing.xxl },
-  title: { fontFamily: fonts.display, fontSize: 28, color: colors.cloud },
-  userCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
-  avatar: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: colors.greenTint,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: { fontFamily: fonts.display, fontSize: 28, color: colors.radar },
-  userName: { fontFamily: fonts.displaySemi, fontSize: 20, color: colors.cloud },
-  userEmail: { fontFamily: fonts.body, fontSize: 14, color: colors.steel },
-  sectionTitle: { fontFamily: fonts.displaySemi, fontSize: 18, color: colors.cloud },
-  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  rowLabel: { fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.cloud },
-  rowValue: { fontFamily: fonts.bodySemi, fontSize: 14, color: colors.mint },
-  aboutTitle: { fontFamily: fonts.displaySemi, fontSize: 17, color: colors.cloud },
-  aboutBody: { fontFamily: fonts.body, fontSize: 14, lineHeight: 21, color: colors.steel },
-  version: { fontFamily: fonts.body, fontSize: 12, color: colors.steel },
-});

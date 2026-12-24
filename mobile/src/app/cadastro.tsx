@@ -1,106 +1,70 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Field, PrimaryButton, RadarLogo } from '../components/ui';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Field, PrimaryButton, Screen, ScreenHeader, SimulatedBadge } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
-import { colors, fonts, spacing } from '../theme/tokens';
+import { useTheme } from '../context/ThemeContext';
+import { fonts, spacing } from '../theme/tokens';
 
-/** Tela 07 Cadastro do Figma (PBI 49 no Azure; aqui demonstrativo). */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Tela 07 Cadastro do Figma. Conta demonstrativa local (sem backend). */
 export default function RegisterScreen() {
+  const { colors } = useTheme();
   const { signIn } = useAuth();
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
-  const [erro, setErro] = useState<string | undefined>();
+  const [aceite, setAceite] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(false);
 
-  function cadastrar() {
-    if (nome.trim().length < 2) {
-      setErro('Informe seu nome.');
-      return;
-    }
-    if (!email.includes('@') || senha.length < 4) {
-      setErro('Informe um e-mail válido e uma senha com pelo menos 4 caracteres.');
-      return;
-    }
-    signIn(nome.trim(), email.trim());
-    router.replace('/inicio');
-  }
+  const submit = () => {
+    const e: Record<string, string> = {};
+    if (nome.trim().length < 3) e.nome = 'Informe seu nome completo.';
+    if (!EMAIL_RE.test(email.trim())) e.email = 'Informe um e-mail válido.';
+    if (senha.length < 6) e.senha = 'A senha precisa ter pelo menos 6 caracteres.';
+    if (!aceite) e.aceite = 'É preciso aceitar os termos para continuar.';
+    setErrors(e);
+    if (Object.keys(e).length) return;
+    setLoading(true);
+    setTimeout(() => {
+      signIn(nome.trim(), email.trim().toLowerCase());
+      router.replace('/permissao-localizacao');
+    }, 600);
+  };
 
   return (
-    <SafeAreaView style={styles.screen}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Pressable onPress={() => router.back()} accessibilityRole="button">
-            <Text style={styles.back}>‹ Voltar</Text>
-          </Pressable>
-          <View style={styles.header}>
-            <RadarLogo size={64} />
-            <Text style={styles.title}>Criar conta</Text>
-            <Text style={styles.subtitle}>Leva menos de um minuto.</Text>
-          </View>
-          <View style={styles.form}>
-            <Field
-              label="Nome completo"
-              placeholder="Seu nome"
-              value={nome}
-              onChangeText={setNome}
-              autoCapitalize="words"
-              autoComplete="name"
-            />
-            <Field
-              label="E-mail"
-              placeholder="voce@email.com"
-              value={email}
-              onChangeText={setEmail}
-              autoCapitalize="none"
-              keyboardType="email-address"
-              autoComplete="email"
-            />
-            <Field
-              label="Senha"
-              placeholder="Crie uma senha"
-              value={senha}
-              onChangeText={setSenha}
-              secureTextEntry
-              autoComplete="new-password"
-            />
-            {erro ? <Text style={styles.error}>{erro}</Text> : null}
-            <PrimaryButton label="Criar conta e entrar" onPress={cadastrar} />
-            <Text style={styles.terms}>
-              Ao continuar, você concorda com os termos de uso e a política de privacidade.
-            </Text>
-            <Pressable onPress={() => router.push('/login')} accessibilityRole="button">
-              <Text style={styles.link}>
-                Já tem conta? <Text style={styles.linkStrong}>Entrar</Text>
+    <Screen>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+        <ScrollView contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+          <ScreenHeader title="Criar conta" subtitle="Leva menos de um minuto." />
+          <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
+            <SimulatedBadge label="Cadastro demonstrativo • sem backend" />
+            <Field label="Nome completo" value={nome} onChangeText={setNome} error={errors.nome} placeholder="Seu nome" autoComplete="name" />
+            <Field label="E-mail" value={email} onChangeText={setEmail} error={errors.email} placeholder="voce@email.com" keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
+            <Field label="Senha" value={senha} onChangeText={setSenha} error={errors.senha} placeholder="Mínimo de 6 caracteres" secureTextEntry autoComplete="new-password" />
+            <Pressable onPress={() => setAceite(!aceite)} accessibilityRole="checkbox" accessibilityState={{ checked: aceite }}
+              style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
+              <View style={{ width: 24, height: 24, borderRadius: 7, borderWidth: 1, borderColor: aceite ? colors.radar : colors.line, backgroundColor: aceite ? colors.radar : colors.raised, alignItems: 'center', justifyContent: 'center' }}>
+                {aceite ? <Ionicons name="checkmark" size={16} color={colors.onGreen} /> : null}
+              </View>
+              <Text style={{ flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.steel }}>
+                Li e aceito os termos de uso e a política de privacidade.
               </Text>
             </Pressable>
+            {errors.aceite ? <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.pulse }}>{errors.aceite}</Text> : null}
+            <PrimaryButton label="Criar conta" onPress={submit} loading={loading} />
+            <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 6 }}>
+              <Text style={{ fontFamily: fonts.body, fontSize: 14, color: colors.steel }}>Já tem conta?</Text>
+              <Pressable onPress={() => router.push('/login')} accessibilityRole="button">
+                <Text style={{ fontFamily: fonts.bodySemi, fontSize: 14, color: colors.mint }}>Entrar</Text>
+              </Pressable>
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.night },
-  content: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.xl },
-  back: { fontFamily: fonts.bodySemi, fontSize: 15, color: colors.radar },
-  header: { alignItems: 'center', gap: spacing.md, marginTop: spacing.lg },
-  title: { fontFamily: fonts.display, fontSize: 28, color: colors.cloud },
-  subtitle: { fontFamily: fonts.body, fontSize: 15, color: colors.steel },
-  form: { gap: spacing.lg },
-  error: {
-    fontFamily: fonts.body,
-    fontSize: 14,
-    color: colors.pulse,
-    backgroundColor: colors.redTint,
-    borderRadius: 12,
-    padding: 12,
-  },
-  terms: { fontFamily: fonts.body, fontSize: 12, lineHeight: 17, color: colors.steel, textAlign: 'center' },
-  link: { fontFamily: fonts.body, fontSize: 14, color: colors.steel, textAlign: 'center' },
-  linkStrong: { fontFamily: fonts.bodySemi, color: colors.radar },
-});
