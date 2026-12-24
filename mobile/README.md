@@ -35,13 +35,42 @@ Verificação de tipos: `npm run typecheck`.
 - **Exceções (21–25):** GPS indisponível, sem internet, carregando,
   erro de serviço, dados insuficientes (rota `estados?tipo=...`).
 
+## Telas do app
+
+Capturas reais do app rodando (Expo web, viewport mobile 390×844),
+tema escuro como principal e amostra do tema claro no fim. Os dados de
+demanda são demonstrativos e aparecem rotulados nas próprias telas;
+mapa (OpenStreetMap), localização e rotas são reais.
+
+| | | |
+|---|---|---|
+| <img src="docs/screenshots/01-splash.png" width="240" alt="01 · Splash"> | <img src="docs/screenshots/02-onboarding-1.png" width="240" alt="02 · Onboarding 1"> | <img src="docs/screenshots/03-onboarding-2.png" width="240" alt="03 · Onboarding 2"> |
+| 01 · Splash | 02 · Onboarding 1 | 03 · Onboarding 2 |
+| <img src="docs/screenshots/04-onboarding-3.png" width="240" alt="04 · Onboarding 3"> | <img src="docs/screenshots/05-boas-vindas.png" width="240" alt="05 · Boas-vindas"> | <img src="docs/screenshots/06-login.png" width="240" alt="06 · Login"> |
+| 04 · Onboarding 3 | 05 · Boas-vindas | 06 · Login |
+| <img src="docs/screenshots/07-cadastro.png" width="240" alt="07 · Cadastro"> | <img src="docs/screenshots/08-recuperar-senha.png" width="240" alt="08 · Recuperar senha"> | <img src="docs/screenshots/09-permissao-localizacao.png" width="240" alt="09 · Permissão de localização"> |
+| 07 · Cadastro | 08 · Recuperar senha | 09 · Permissão de localização |
+| <img src="docs/screenshots/10-inicio.png" width="240" alt="10 · Início (mapa de potencial)"> | <img src="docs/screenshots/11-regiao.png" width="240" alt="11 · Região"> | <img src="docs/screenshots/12-estabelecimentos-lista.png" width="240" alt="12 · Estabelecimentos — lista"> |
+| 10 · Início (mapa de potencial) | 11 · Região | 12 · Estabelecimentos — lista |
+| <img src="docs/screenshots/13-estabelecimentos-mapa.png" width="240" alt="13 · Estabelecimentos — mapa"> | <img src="docs/screenshots/14-estabelecimento.png" width="240" alt="14 · Estabelecimento"> | <img src="docs/screenshots/15-rotas.png" width="240" alt="15 · Rotas eficientes"> |
+| 13 · Estabelecimentos — mapa | 14 · Estabelecimento | 15 · Rotas eficientes |
+| <img src="docs/screenshots/16-movimento.png" width="240" alt="16 · Movimento por horário"> | <img src="docs/screenshots/17-notificacoes.png" width="240" alt="17 · Notificações"> | <img src="docs/screenshots/18-perfil.png" width="240" alt="18 · Perfil e preferências"> |
+| 16 · Movimento por horário | 17 · Notificações | 18 · Perfil e preferências |
+| <img src="docs/screenshots/19-ajuda.png" width="240" alt="19 · Central de ajuda"> | <img src="docs/screenshots/20-sobre.png" width="240" alt="20 · Sobre e avaliação"> | <img src="docs/screenshots/21-estado-gps-indisponivel.png" width="240" alt="21 · GPS indisponível"> |
+| 19 · Central de ajuda | 20 · Sobre e avaliação | 21 · GPS indisponível |
+| <img src="docs/screenshots/22-estado-sem-internet.png" width="240" alt="22 · Sem internet"> | <img src="docs/screenshots/23-estado-carregando.png" width="240" alt="23 · Carregando"> | <img src="docs/screenshots/24-estado-erro-servico.png" width="240" alt="24 · Erro de serviço"> |
+| 22 · Sem internet | 23 · Carregando | 24 · Erro de serviço |
+| <img src="docs/screenshots/25-estado-dados-insuficientes.png" width="240" alt="25 · Dados insuficientes"> | <img src="docs/screenshots/26-inicio-claro.png" width="240" alt="26 · Início — tema claro"> | <img src="docs/screenshots/27-perfil-claro.png" width="240" alt="27 · Perfil — tema claro"> |
+| 25 · Dados insuficientes | 26 · Início — tema claro | 27 · Perfil — tema claro |
+
 ## Estrutura
 
 ```
 src/
   app/            rotas (Expo Router): entrada, (tabs), regiao/[id],
                   estabelecimento/[id], rotas, movimento, ajuda, sobre, estados
-  components/     ui.tsx (design system) e RealMap.tsx (mapa real OSM)
+  components/     ui.tsx (design system), RealMap.tsx (mapa real OSM nativo)
+                  e RealMap.web.tsx (fallback web: tiles OSM estáticos)
   context/        AuthContext (demonstrativo) e ThemeContext (persistido)
   data/           regiões, estabelecimentos e alertas demonstrativos
   hooks/          useUserLocation (posição real, sem inventar)
