@@ -31,9 +31,17 @@ ESTADO ATUAL (24/12/2026)
   25 telas, temas claro/escuro, mapa real, localizacao, rotas.
   ChatGPT NAO deve duplicar esse escopo sem o Jonas definir a divisao.
 - Azure DevOps: board atualizado, cards do Jonas em criacao com revisao dele.
+- ChatGPT abriu a frente complementar de contrato de dados e integrações,
+  sem alterar a pasta mobile/ nem os arquivos de interface da Muse.
 
 LOG
 ---
+2026-12-24 | ChatGPT | chatgpt/contrato-dados-mobile | fa7e25501d23877baf2683b99f7ecd5bd88e146f
+Criado docs/CONTRATO-DADOS-MOBILE.md: contratos agnósticos para demanda,
+localização e rotas; estados de erro; critérios para provedores reais;
+segurança, proveniência e checklist de aceite. Documento é proposta técnica,
+não implementa backend nem afirma integrações reais.
+
 2026-12-24 | Muse | feat/prototipo-expo-nativo | 160bd04
 Prototipo Expo inicial publicado na pasta mobile/: boas-vindas, login,
 cadastro, inicio, regiao e perfil, tokens do Figma, demanda simulada.
