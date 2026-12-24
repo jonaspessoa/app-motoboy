@@ -36,6 +36,14 @@ ESTADO ATUAL (24/12/2026)
 
 LOG
 ---
+2026-12-24 | ChatGPT | chatgpt/contrato-dados-mobile | c268df8c3aaaa779cf943d5ac218cc719166cf03
+Criado docs/REVISAO-ESTATICA-PROTOTIPO-EXPO.md: revisão estática da branch
+feat/prototipo-expo-nativo. Achados: login/cadastro demonstrativos, mapa e
+localização ainda simulados, ação salvar não persiste, preferências estáticas,
+termos sem links, estado vazio da lista não tratado, instruções README e nome
+do lockfile. Não executados typecheck/build/testes; nenhum arquivo da Muse
+foi alterado.
+
 2026-12-24 | ChatGPT | chatgpt/contrato-dados-mobile | fa7e25501d23877baf2683b99f7ecd5bd88e146f
 Criado docs/CONTRATO-DADOS-MOBILE.md: contratos agnósticos para demanda,
 localização e rotas; estados de erro; critérios para provedores reais;
