@@ -1,0 +1,39 @@
+COORDENACAO DE AGENTES - MOTO RADAR / APP MOTOBOY
+==================================================
+
+QUEM TRABALHA AQUI
+- Jonas: dono do produto, aprova merge, cards e publicacoes.
+- Muse (agente do Jonas): Azure DevOps, Figma, prototipo Expo, cards e revisao.
+- ChatGPT: desenvolvimento via GitHub, nas branches dele.
+
+REGRAS PARA NAO CONFUNDIR
+1. Ninguem commita direto na main. Cada agente trabalha na propria branch:
+   - Muse: feat/<descricao>
+   - ChatGPT: chatgpt/<descricao>
+2. Antes de comecar qualquer tarefa, ler este arquivo inteiro e o ultimo log.
+3. Ao terminar uma etapa, registrar no LOG abaixo: data, agente, branch,
+   commit, arquivos alterados e o que foi entregue.
+4. Nao alterar arquivo que outro agente declarou estar mexendo no log.
+   Se precisar mexer no mesmo arquivo, registrar antes e avisar o Jonas.
+5. Figma e a fonte de verdade do design (arquivo DPp7DOXkaARozpAHasFqie).
+6. Dados de demanda sao SIMULADOS e devem continuar rotulados como
+   simulados. Nunca apresentar dado inventado como real.
+7. Nada de segredo, token ou senha no codigo ou neste arquivo.
+8. Merge so com aprovacao do Jonas. Cards no Azure so depois da revisao dele.
+9. Validar antes de declarar pronto: typecheck e build/bundle sem erros.
+10. Se algo nao foi feito ou nao funciona, declarar como pendencia.
+    Nao declarar 100% com pendencia escondida.
+
+ESTADO ATUAL (24/12/2026)
+- App final: mobile nativo, React Native + Expo + TypeScript, pasta mobile/.
+- Branch do prototipo: feat/prototipo-expo-nativo (commit 160bd04).
+- Muse esta implementando o app completo a partir do Figma localmente:
+  25 telas, temas claro/escuro, mapa real, localizacao, rotas.
+  ChatGPT NAO deve duplicar esse escopo sem o Jonas definir a divisao.
+- Azure DevOps: board atualizado, cards do Jonas em criacao com revisao dele.
+
+LOG
+---
+2026-12-24 | Muse | feat/prototipo-expo-nativo | 160bd04
+Prototipo Expo inicial publicado na pasta mobile/: boas-vindas, login,
+cadastro, inicio, regiao e perfil, tokens do Figma, demanda simulada.
